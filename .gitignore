@@ -1,0 +1,4 @@
+.env
+caddy-config/*
+caddy-data/*
+relayer-data/*

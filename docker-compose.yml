@@ -1,0 +1,37 @@
+services:
+  relayer:
+    build:
+      context: .
+      dockerfile: relayer/Dockerfile
+    restart: unless-stopped
+    environment:
+      RELAYER_CONFIG_PATH: /var/lib/voidify/relayer.json
+      RELAYER_HOST: 0.0.0.0
+      RELAYER_PORT: ${RELAYER_PORT:-3002}
+      VOIDIFY_RPC_URL: ${VOIDIFY_RPC_URL:-https://api.mainnet-beta.solana.com}
+      VOIDIFY_PROGRAM_ID: ${VOIDIFY_PROGRAM_ID:-4WJnXP7mFxFY45SYvfyGDwEBdcwafVqdgbYYSHpoded4}
+      VOIDIFY_STAKING_PROGRAM_ID: ${VOIDIFY_STAKING_PROGRAM_ID:-}
+      VOIDIFY_RELAYER_FEED_ID: ${VOIDIFY_RELAYER_FEED_ID:-}
+      VOIDIFY_KEYPAIR_BASE58: ${VOIDIFY_KEYPAIR_BASE58:-}
+      VOIDIFY_KEYPAIR_PATH: /run/secrets/relayer-keypair.json
+    volumes:
+      - ./relayer-data:/var/lib/voidify
+      - ${RELAYER_KEYPAIR_FILE:-./relayer/empty-keypair.json}:/run/secrets/relayer-keypair.json:ro
+    expose:
+      - "${RELAYER_PORT:-3002}"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - relayer
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN is required}
+      RELAYER_UPSTREAM: relayer:${RELAYER_PORT:-3002}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config

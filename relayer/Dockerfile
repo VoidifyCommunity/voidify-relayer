@@ -5,7 +5,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates python3 make g++ \
   && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g @voidifydao/sdk@2.0.1
+RUN npm install -g @voidifydao/sdk@3.1.1
 
 WORKDIR /var/lib/voidify
 

@@ -41,7 +41,6 @@ function setString(envName, path) {
 setString("VOIDIFY_RPC_URL", ["rpcUrl"]);
 setString("VOIDIFY_PROGRAM_ID", ["programId"]);
 setString("VOIDIFY_STAKING_PROGRAM_ID", ["stakingProgramId"]);
-setString("VOIDIFY_RELAYER_FEED_ID", ["relayerServer", "feedId"]);
 
 cfg.relayerServer = cfg.relayerServer ?? {};
 cfg.relayerServer.host = process.env.RELAYER_HOST || cfg.relayerServer.host || "0.0.0.0";
